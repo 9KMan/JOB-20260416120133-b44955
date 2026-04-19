@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Orders - ERP System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">ERP System</div>
+        <div class="nav-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/suppliers">Procurement</a>
+            <a href="/goods-receiving">Warehouse</a>
+            <a href="/production-orders">Production</a>
+            <a href="/packaging-orders">Packaging</a>
+            <a href="/customers">Sales</a>
+            <a href="/invoices">Financial</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1>Purchase Orders</h1>
+        <button class="btn-primary" onclick="showModal('poModal')">Create PO</button>
+        
+        <div class="filters">
+            <select id="statusFilter" onchange="loadPurchaseOrders()">
+                <option value="">All Status</option>
+                <option value="draft">Draft</option>
+                <option value="submitted">Submitted</option>
+                <option value="approved">Approved</option>
+                <option value="received">Received</option>
+            </select>
+        </div>
+        
+        <div id="poList" class="data-list"></div>
+        
+        <div id="poModal" class="modal large">
+            <div class="modal-content">
+                <span class="close" onclick="hideModal('poModal')">&times;</span>
+                <h2 id="modalTitle">Create Purchase Order</h2>
+                <form id="poForm">
+                    <input type="hidden" id="poId">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Supplier</label>
+                            <select id="poSupplier" required onchange="loadSupplierMaterials()"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Order Date</label>
+                            <input type="date" id="poOrderDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Delivery Date</label>
+                            <input type="date" id="poDeliveryDate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea id="poNotes"></textarea>
+                    </div>
+                    <h3>Items</h3>
+                    <div id="poItems"></div>
+                    <button type="button" class="btn-secondary" onclick="addPOItem()">Add Item</button>
+                    <div class="po-totals">
+                        <p>Subtotal: <span id="poSubtotal">0.00</span></p>
+                        <p>Tax (10%): <span id="poTax">0.00</span></p>
+                        <p>Total: <span id="poTotal">0.00</span></p>
+                    </div>
+                    <button type="submit" class="btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/purchase_orders.js"></script>
+</body>
+</html>

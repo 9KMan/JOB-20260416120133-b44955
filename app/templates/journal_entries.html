@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal Entries - ERP System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">ERP System</div>
+        <div class="nav-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/suppliers">Procurement</a>
+            <a href="/goods-receiving">Warehouse</a>
+            <a href="/production-orders">Production</a>
+            <a href="/packaging-orders">Packaging</a>
+            <a href="/customers">Sales</a>
+            <a href="/invoices">Financial</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1>Journal Entries</h1>
+        <button class="btn-primary" onclick="showModal('jeModal')">Create Journal Entry</button>
+        
+        <div id="jeList" class="data-list"></div>
+        
+        <div id="jeModal" class="modal large">
+            <div class="modal-content">
+                <span class="close" onclick="hideModal('jeModal')">&times;</span>
+                <h2>Create Journal Entry</h2>
+                <form id="jeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="jeDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Reference</label>
+                            <input type="text" id="jeReference">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="jeDescription"></textarea>
+                    </div>
+                    <h3>Entry Lines</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Account</th>
+                                <th>Debit</th>
+                                <th>Credit</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="jeLines"></tbody>
+                    </table>
+                    <button type="button" class="btn-secondary" onclick="addJELine()">Add Line</button>
+                    <div class="je-totals">
+                        <p>Total Debit: <span id="jeDebitTotal">0.00</span></p>
+                        <p>Total Credit: <span id="jeCreditTotal">0.00</span></p>
+                    </div>
+                    <button type="submit" class="btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/journal_entries.js"></script>
+</body>
+</html>

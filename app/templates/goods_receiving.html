@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goods Receiving - ERP System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">ERP System</div>
+        <div class="nav-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/suppliers">Procurement</a>
+            <a href="/goods-receiving">Warehouse</a>
+            <a href="/production-orders">Production</a>
+            <a href="/packaging-orders">Packaging</a>
+            <a href="/customers">Sales</a>
+            <a href="/invoices">Financial</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1>Goods Receiving</h1>
+        <button class="btn-primary" onclick="showModal('grModal')">Create Goods Receipt</button>
+        
+        <div id="grList" class="data-list"></div>
+        
+        <div id="grModal" class="modal large">
+            <div class="modal-content">
+                <span class="close" onclick="hideModal('grModal')">&times;</span>
+                <h2>Create Goods Receipt</h2>
+                <form id="grForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Purchase Order</label>
+                            <select id="grPO" onchange="loadPOItems()"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Supplier</label>
+                            <select id="grSupplier" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Warehouse</label>
+                            <select id="grWarehouse" required></select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <textarea id="grNotes"></textarea>
+                    </div>
+                    <h3>Items</h3>
+                    <div id="grItems"></div>
+                    <button type="submit" class="btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/goods_receiving.js"></script>
+</body>
+</html>

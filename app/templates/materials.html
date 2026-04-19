@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materials - ERP System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">ERP System</div>
+        <div class="nav-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/suppliers">Procurement</a>
+            <a href="/goods-receiving">Warehouse</a>
+            <a href="/production-orders">Production</a>
+            <a href="/packaging-orders">Packaging</a>
+            <a href="/customers">Sales</a>
+            <a href="/invoices">Financial</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1>Materials</h1>
+        <button class="btn-primary" onclick="showModal('materialModal')">Add Material</button>
+        
+        <div id="materialList" class="data-list"></div>
+        
+        <div id="materialModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="hideModal('materialModal')">&times;</span>
+                <h2 id="modalTitle">Add Material</h2>
+                <form id="materialForm">
+                    <input type="hidden" id="materialId">
+                    <div class="form-group">
+                        <label>Code</label>
+                        <input type="text" id="materialCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="materialName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="materialDescription"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Unit</label>
+                        <input type="text" id="materialUnit" value="EA">
+                    </div>
+                    <div class="form-group">
+                        <label>Unit Price</label>
+                        <input type="number" step="0.01" id="materialUnitPrice">
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="materialType">
+                            <option value="raw_material">Raw Material</option>
+                            <option value="component">Component</option>
+                            <option value="packaging">Packaging</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Supplier</label>
+                        <select id="materialSupplier"></select>
+                    </div>
+                    <button type="submit" class="btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/materials.js"></script>
+</body>
+</html>

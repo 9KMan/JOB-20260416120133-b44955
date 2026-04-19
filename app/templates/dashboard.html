@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ERP System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">ERP System</div>
+        <div class="nav-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/suppliers">Procurement</a>
+            <a href="/goods-receiving">Warehouse</a>
+            <a href="/production-orders">Production</a>
+            <a href="/packaging-orders">Packaging</a>
+            <a href="/customers">Sales</a>
+            <a href="/invoices">Financial</a>
+            <a href="/reports">Reports</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1>Executive Dashboard</h1>
+        <div id="kpi-grid" class="kpi-grid"></div>
+        <div class="dashboard-charts">
+            <div class="chart-box">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions">
+                    <button onclick="location.href='/purchase-orders'" class="btn-action">New Purchase Order</button>
+                    <button onclick="location.href='/sales-orders'" class="btn-action">New Sales Order</button>
+                    <button onclick="location.href='/production-orders'" class="btn-action">New Production Order</button>
+                    <button onclick="location.href='/invoices'" class="btn-action">Create Invoice</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

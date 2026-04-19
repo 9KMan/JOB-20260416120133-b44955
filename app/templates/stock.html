@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock - ERP System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">ERP System</div>
+        <div class="nav-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/suppliers">Procurement</a>
+            <a href="/goods-receiving">Warehouse</a>
+            <a href="/production-orders">Production</a>
+            <a href="/packaging-orders">Packaging</a>
+            <a href="/customers">Sales</a>
+            <a href="/invoices">Financial</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1>Stock Management</h1>
+        <button class="btn-primary" onclick="showModal('stockModal')">Adjust Stock</button>
+        
+        <div class="filters">
+            <select id="warehouseFilter" onchange="loadStock()"></select>
+        </div>
+        
+        <div id="stockList" class="data-list"></div>
+        
+        <div id="stockModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="hideModal('stockModal')">&times;</span>
+                <h2>Adjust Stock</h2>
+                <form id="stockForm">
+                    <div class="form-group">
+                        <label>Material</label>
+                        <select id="stockMaterial"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Warehouse</label>
+                        <select id="stockWarehouse" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" step="0.001" id="stockQuantity" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Unit Cost</label>
+                        <input type="number" step="0.01" id="stockUnitCost">
+                    </div>
+                    <button type="submit" class="btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/stock.js"></script>
+</body>
+</html>

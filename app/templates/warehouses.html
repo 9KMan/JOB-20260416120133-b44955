@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouses - ERP System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">ERP System</div>
+        <div class="nav-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/suppliers">Procurement</a>
+            <a href="/goods-receiving">Warehouse</a>
+            <a href="/production-orders">Production</a>
+            <a href="/packaging-orders">Packaging</a>
+            <a href="/customers">Sales</a>
+            <a href="/invoices">Financial</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1>Warehouses</h1>
+        <button class="btn-primary" onclick="showModal('warehouseModal')">Add Warehouse</button>
+        
+        <div id="warehouseList" class="data-list"></div>
+        
+        <div id="warehouseModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="hideModal('warehouseModal')">&times;</span>
+                <h2 id="modalTitle">Add Warehouse</h2>
+                <form id="warehouseForm">
+                    <input type="hidden" id="warehouseId">
+                    <div class="form-group">
+                        <label>Code</label>
+                        <input type="text" id="warehouseCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="warehouseName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="warehouseAddress"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="warehouseCity">
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input type="text" id="warehouseCountry">
+                    </div>
+                    <button type="submit" class="btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/warehouses.js"></script>
+</body>
+</html>

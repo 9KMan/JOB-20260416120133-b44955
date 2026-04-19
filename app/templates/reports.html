@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - ERP System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">ERP System</div>
+        <div class="nav-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/suppliers">Procurement</a>
+            <a href="/goods-receiving">Warehouse</a>
+            <a href="/production-orders">Production</a>
+            <a href="/packaging-orders">Packaging</a>
+            <a href="/customers">Sales</a>
+            <a href="/invoices">Financial</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1>Reports</h1>
+        
+        <div class="report-sections">
+            <div class="report-box">
+                <h3>Inventory Valuation</h3>
+                <button class="btn-primary" onclick="loadInventoryValuation()">View Report</button>
+                <div id="inventoryReport" class="report-content"></div>
+            </div>
+            
+            <div class="report-box">
+                <h3>Sales Analytics</h3>
+                <div class="form-row">
+                    <input type="date" id="salesStartDate">
+                    <input type="date" id="salesEndDate">
+                    <button class="btn-primary" onclick="loadSalesAnalytics()">View Report</button>
+                </div>
+                <div id="salesReport" class="report-content"></div>
+            </div>
+            
+            <div class="report-box">
+                <h3>Production Efficiency</h3>
+                <button class="btn-primary" onclick="loadProductionEfficiency()">View Report</button>
+                <div id="productionReport" class="report-content"></div>
+            </div>
+            
+            <div class="report-box">
+                <h3>AR Aging</h3>
+                <button class="btn-primary" onclick="loadARAging()">View Report</button>
+                <div id="arReport" class="report-content"></div>
+            </div>
+            
+            <div class="report-box">
+                <h3>Purchase Analysis</h3>
+                <button class="btn-primary" onclick="loadPurchaseAnalysis()">View Report</button>
+                <div id="purchaseReport" class="report-content"></div>
+            </div>
+            
+            <div class="report-box">
+                <h3>Balance Sheet</h3>
+                <button class="btn-primary" onclick="loadBalanceSheet()">View Report</button>
+                <div id="balanceSheetReport" class="report-content"></div>
+            </div>
+            
+            <div class="report-box">
+                <h3>Income Statement</h3>
+                <button class="btn-primary" onclick="loadIncomeStatement()">View Report</button>
+                <div id="incomeStatementReport" class="report-content"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/reports.js"></script>
+</body>
+</html>
